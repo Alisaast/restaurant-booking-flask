@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/booking.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="booking-container">
+
+    <a onclick="history.back()" class="back-btn">← Обрати інший столик</a>
+
+    <h1 class="booking-title">Бронювання столика</h1>
+
+    {% if table_type == "VIP" %}
+    <div class="vip-warning">
+        <b>Увага!</b> Ви обрали VIP-столик. Для підтвердження потрібно внести передоплату <b>2000 грн</b>.
+        Адміністратор зв'яжеться з вами.
+    </div>
+    {% endif %}
+
+    <div class="selected-table-box">
+        <h2>Столик №{{ pretty_number }}</h2>
+        <p>Тип: {{ table_type }}</p>
+        <p>Максимум осіб: {{ max_people }}</p>
+    </div>
+
+    <form action="/success" method="POST" class="booking-form">
+
+        <input type="hidden" name="table_id" value="{{ table_id }}">
+
+        <label>Ім'я та прізвище</label>
+        <input type="text" name="name" required>
+
+        <label>Телефон</label>
+        <input type="text" name="phone" required>
+
+        <label>Кількість гостей</label>
+        <input type="number" name="guests" min="1" max="{{ max_people }}" required>
+
+        <label>Дата</label>
+        <input type="date" name="date" value="{{ date }}" required>
+
+        <label>Час</label>
+        <input type="time" name="time" value="{{ time }}" min="10:00" max="22:00" required>
+
+
+        <button type="submit" class="btn-green submit-btn">Забронювати</button>
+    </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const maxGuests = {{ max_people }};
+    const guestInput = document.querySelector("input[name='guests']");
+    const timeInput = document.querySelector("input[name='time']");
+    const form = document.querySelector(".booking-form");
+
+    // ========= ВАЛІДАЦІЯ ГОСТЕЙ =========
+    guestInput.addEventListener("input", function () {
+        if (parseInt(guestInput.value) > maxGuests) {
+            alert(`Максимальна кількість гостей — ${maxGuests}.`);
+            guestInput.value = maxGuests;
+        }
+    });
+
+    // ========= ВАЛІДАЦІЯ ЧАСУ РОБОТИ =========
+    function isInvalidTime(hour, minute) {
+        return hour < 10 || hour > 22 || (hour === 22 && minute > 0);
+    }
+
+    timeInput.addEventListener("input", function () {
+        if (!timeInput.value) return;
+
+        const [hour, minute] = timeInput.value.split(":").map(Number);
+
+        if (isInvalidTime(hour, minute)) {
+            alert("Ресторан працює з 10:00 до 22:00.");
+            timeInput.value = "10:00";
+        }
+    });
+
+    // ========= ПЕРЕВІРКА ПЕРЕД SUBMIT =========
+    form.addEventListener("submit", function (e) {
+        const time = timeInput.value;
+        const [hour, minute] = time.split(":").map(Number);
+
+        if (isInvalidTime(hour, minute)) {
+            e.preventDefault();
+            alert("Неможливо забронювати: ресторан працює з 10:00 до 22:00.");
+        }
+
+        if (parseInt(guestInput.value) > maxGuests) {
+            e.preventDefault();
+            alert(`Неможливо забронювати: максимум гостей — ${maxGuests}.`);
+        }
+    });
+});
+</script>
+
+{% endblock %}

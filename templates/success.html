@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/booking.css">
+<style>
+.success-box {
+    max-width: 650px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 40px 50px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    border: 2px solid #2f4a2f;
+    text-align: center;
+    font-size: 20px;
+}
+
+.success-title {
+    font-size: 34px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.success-data p {
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+.btn-green {
+    margin-top: 25px;
+    padding: 14px 35px;
+    font-size: 20px;
+    background: #2f6b2f;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-green:hover {
+    background: #245524;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="success-box">
+
+    <h1 class="success-title">Успішно заброньовано!</h1>
+
+    <div class="success-data">
+        <p><b>Столик №{{ table_id }}</b></p>
+        <p>Ім’я: {{ name }}</p>
+        <p>Телефон: {{ phone }}</p>
+        <p>Гостей: {{ guests }}</p>
+        <p>Дата: {{ date }}</p>
+        <p>Час: {{ time }}</p>
+    </div>
+
+    <a href="/hall" class="btn-green">Повернутись до залу</a>
+
+</div>
+
+{% endblock %}

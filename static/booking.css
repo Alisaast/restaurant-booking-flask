@@ -1,0 +1,102 @@
+body {
+    background: #f3efe0;
+    font-family: Georgia, serif;
+}
+
+.booking-container {
+    max-width: 650px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 35px 45px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    border: 2px solid #2f4a2f;
+}
+
+.booking-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+.vip-warning {
+    background:#fff7d9;
+    border:2px solid #c9a73f;
+    padding:15px 20px;
+    border-radius:12px;
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+.selected-table-box {
+    text-align:center;
+    background:#f6f2e9;
+    border:2px solid #2f4a2f;
+    padding:20px;
+    border-radius:14px;
+    margin-bottom:30px;
+    font-size:20px;
+}
+
+.back-btn {
+    background:#888;
+    padding:12px 25px;
+    color:white;
+    border-radius:10px;
+    text-decoration:none;
+    display:inline-block;
+    margin-bottom:20px;
+}
+
+.booking-form {
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    font-size:18px;
+}
+
+.booking-form input {
+    padding:12px 14px;
+    border-radius:10px;
+    border:2px solid #ccc;
+    font-size:17px;
+}
+
+.booking-form label {
+    font-weight:bold;
+}
+
+.btn-green {
+    margin-top:15px;
+    padding:14px;
+    font-size:20px;
+    background:#2f6b2f;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-green:hover {
+    background:#245524;
+}
+
+.hall-header {
+    width: 80%;
+    margin: 40px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back-btn {
+    background: #1f5d27;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+}

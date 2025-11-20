@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/booking.css">
+<style>
+.warning-box {
+    display: none;
+    background: #fff7d6;
+    border: 2px solid #e6c158;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-size: 17px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="booking-container">
+
+    <h1 class="booking-title" style="text-align:center;">Оберіть дату та час</h1>
+
+    <!-- Блок предупреждения -->
+    <div id="timeWarning" class="warning-box">
+        ⏰ Ресторан працює з <b>10:00</b> до <b>22:00</b>. Оберіть час у межах роботи.
+    </div>
+
+    <form action="/hall" method="get" class="booking-form">
+
+        <label>Дата</label>
+        <input type="date" name="date" required>
+
+        <label>Час</label>
+        <input type="time" name="time" min="10:00" max="22:00" required>
+
+        <button class="btn-green" type="submit">Показати столики</button>
+    </form>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const timeInput = document.querySelector("input[name='time']");
+    const warning = document.getElementById("timeWarning");
+    const form = document.querySelector("form");
+
+    function invalid(h, m) {
+        return h < 10 || h > 22 || (h === 22 && m > 0);
+    }
+
+    // Показываем предупреждение при вводе
+    timeInput.addEventListener("input", () => {
+        if (!timeInput.value) return;
+
+        const [h, m] = timeInput.value.split(":").map(Number);
+
+        if (invalid(h, m)) {
+            warning.style.display = "block";
+        } else {
+            warning.style.display = "none";
+        }
+    });
+
+    // Блокируем отправку с неправильным временем
+    form.addEventListener("submit", (e) => {
+        const [h, m] = timeInput.value.split(":").map(Number);
+
+        if (invalid(h, m)) {
+            e.preventDefault();
+            warning.style.display = "block";
+        }
+    });
+});
+</script>
+
+{% endblock %}

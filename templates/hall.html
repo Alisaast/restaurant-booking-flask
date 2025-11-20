@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/hall.css">
+<script src="/static/hall.js" defer></script>
+{% endblock %}
+
+{% block content %}
+
+<div class="title-row">
+    <a href="/" class="back-top-btn">← Повернутися</a>
+    <h1 class="title">Схема залу</h1>
+</div>
+
+<div class="hall-frame">
+
+    <!-- VIP -->
+    <div class="vip-row">
+        {% for id,label in [(101,"VIP 1"), (102,"VIP 2"), (103,"VIP 3")] %}
+        <div class="vip-table {% if id in booked %}disabled{% endif %}"
+             data-id="{{ id }}"
+             data-date="{{ date }}"
+             data-time="{{ time }}"
+             onclick="selectTable({{ id }})">
+            {{ label }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SMALL -->
+    <div class="row small-row">
+        {% for id in [1,2,3,4,5] %}
+        <div class="table small {% if id in booked %}disabled{% endif %}"
+             data-id="{{ id }}"
+             data-date="{{ date }}"
+             data-time="{{ time }}"
+             onclick="selectTable({{ id }})">
+            {{ id }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- MEDIUM -->
+    <div class="row medium-row">
+        {% for id in [6,7,8] %}
+        <div class="table medium {% if id in booked %}disabled{% endif %}"
+             data-id="{{ id }}"
+             data-date="{{ date }}"
+             data-time="{{ time }}"
+             onclick="selectTable({{ id }})">
+            {{ id }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- VERTICAL -->
+    <div class="row vertical-row">
+        {% for id in [9,10,11,12,13,14] %}
+        <div class="table vertical {% if id in booked %}disabled{% endif %}"
+             data-id="{{ id }}"
+             data-date="{{ date }}"
+             data-time="{{ time }}"
+             onclick="selectTable({{ id }})">
+            {{ id }}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- Info block -->
+<div id="tableInfo" class="table-info" style="display:none;">
+    <h3 id="infoTitle"></h3>
+    <p id="infoType"></p>
+    <p id="infoMax"></p>
+</div>
+
+<!-- Button -->
+<div class="center">
+    <a id="goBookingBtn" class="btn-green" onclick="goToBooking()" style="display:none;">
+        Перейти до бронювання
+    </a>
+</div>
+
+{% endblock %}
